@@ -27,19 +27,42 @@ normaldir. **Daha fazla bilgi → Yine de çalıştır**.
 
 ## Co-op — arkadaşınla oynamak
 
-Oyun **lobi kodu** kullanır: host bir kod alır, diğer oyuncu kodu yapıştırıp katılır.
+Görmen gereken tek şey **lobi kodu**:
 
-**Aynı evde / aynı wifi:** Host → *Lobi kur* → adres kutusunda yerel IP zaten yazılı
-gelir → *Kopyala* → kodu gönder. Diğer oyuncu kodu yapıştırıp *Katıl* der.
+1. Host: **Lobi kur** → kod çıkar → **Kopyala** → arkadaşına gönder
+2. Arkadaş: kodu alt kutuya yapıştır → **Katıl**
+3. Host "Bağlı: 2 / 4" görünce **Oyuna gir**
+4. İkiniz de donanımınızı seçip **Hazırım** deyin
 
-**Farklı yerlerdeyseniz:** oyunun kendi bağlantısı tek başına yetmez, aradan
-geçiren bir şey gerekir. En kolayı **Radmin VPN** veya **ZeroTier**: ikiniz de
-kurar, aynı sanal ağa girersiniz, sonra sanki aynı evdeymişsiniz gibi olur. Host
-adres kutusuna sanal ağdaki IP'sini yazar.
+Dört oyuncuya kadar. İki taraf da **aynı sürümü** çalıştırmalı.
 
-Alternatif: host modemden **UDP 7777** portunu kendine yönlendirir ve genel IP'sini
-yazar. `playit.gg` gibi bir tünel de olur — ama **UDP** tüneli açman gerekir, oyun
-UDP kullanıyor.
+### Oyun kendi başına ne yapıyor
+
+"Lobi kur" dediğin an oyun modemle konuşur: dışarıdan görünen adresini sorar ve
+gereken portu modemde kendisi açar. Çoğu ev modeminde bu çalışır ve senin hiçbir
+şey yapman gerekmez. Kod anında çıkar — aynı evdeki arkadaş beklemez; internet
+için gereken güncelleme birkaç saniye sonra kendiliğinden olur.
+
+Oyun internetteki hiçbir servise adres sormaz, sadece yerel ağdaki modeme.
+
+### Çalışmazsa
+
+Ekranda **sebebi yazar** ve elle adres kutusu açılır. Sebebe göre:
+
+| Sebep | Ne yapılır |
+|---|---|
+| Modem UPnP'ye cevap vermedi | Modem arayüzünde **UPnP**'yi aç. |
+| Modem portu açmayı reddetti | **UDP 7777**'yi kendi bilgisayarına elle yönlendir. |
+| CGNAT | Modem ayarıyla çözülmez, aşağıdaki tünel yolu gerekir. |
+
+**Tünel (en kolay, modeme dokunmaz):** `playit.gg` — sadece host kurar, tüneli
+**UDP** olarak açar (TCP çalışmaz), local port `7777`. Sana verdiği
+`xxx.playit.gg:41234` adresini oyunda **"Adresi elle yaz"** kutusuna **port dâhil**
+yazarsın, kod kendini günceller.
+
+**Sanal ağ:** **Radmin VPN** veya **ZeroTier** — ikiniz de kurar, aynı ağa
+girersiniz, sonra sanki aynı evdesiniz. Host adres kutusuna sanal ağdaki IP'sini
+yazar.
 
 ## Bilinen durumlar
 
